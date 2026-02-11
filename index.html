@@ -1,0 +1,2342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>샤먼 가족 여행 - 라온이네 8박 9일 로드 트립</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap');
+
+        :root {
+            --primary: #0c4a6e;
+            --primary-light: #0ea5e9;
+            --primary-dark: #082f49;
+            --accent: #f59e0b;
+            --accent-light: #fbbf24;
+            --sea-light: #e0f2fe;
+            --sea-medium: #7dd3fc;
+            --sea-dark: #0284c7;
+            --sand: #fef3c7;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --bg: #f0f9ff;
+            --card-shadow: 0 4px 24px rgba(12, 74, 110, 0.10);
+            --card-hover: 0 8px 40px rgba(12, 74, 110, 0.18);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(14, 165, 233, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 2px 20px rgba(12, 74, 110, 0.12);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-logo svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+            background: var(--sea-light);
+        }
+
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            background: none;
+            border: none;
+        }
+
+        .nav-hamburger span {
+            width: 22px;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 30%, #0ea5e9 60%, #38bdf8 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% 100%, rgba(255,255,255,0.08) 0%, transparent 60%),
+                radial-gradient(circle at 20% 80%, rgba(56,189,248,0.3) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(14,165,233,0.2) 0%, transparent 40%);
+        }
+
+        .hero-waves {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            overflow: hidden;
+        }
+
+        .hero-waves svg {
+            position: absolute;
+            bottom: 0;
+            width: 200%;
+            height: 100%;
+        }
+
+        .wave1 { animation: wave 8s ease-in-out infinite; opacity: 0.6; }
+        .wave2 { animation: wave 6s ease-in-out infinite reverse; opacity: 0.4; }
+        .wave3 { animation: wave 10s ease-in-out infinite; opacity: 0.2; }
+
+        @keyframes wave {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-25%); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 120px 24px 160px;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 8px 20px;
+            border-radius: 50px;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            font-weight: 900;
+            color: white;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            animation: fadeInUp 0.8s ease 0.15s both;
+            text-shadow: 0 2px 30px rgba(0,0,0,0.15);
+        }
+
+        .hero h1 span {
+            display: block;
+            font-size: 0.5em;
+            font-weight: 400;
+            opacity: 0.85;
+            margin-top: 8px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: rgba(255,255,255,0.85);
+            font-weight: 300;
+            margin-bottom: 36px;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.45s both;
+        }
+
+        .hero-stat {
+            text-align: center;
+            color: white;
+        }
+
+        .hero-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero-stat-label {
+            font-size: 0.8rem;
+            opacity: 0.75;
+            font-weight: 400;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 80px 24px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== OVERVIEW ===== */
+        #overview {
+            background: white;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .overview-card {
+            background: var(--bg);
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .overview-card:hover {
+            border-color: var(--sea-medium);
+            transform: translateY(-4px);
+            box-shadow: var(--card-shadow);
+        }
+
+        .overview-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 1.5rem;
+        }
+
+        .overview-icon.blue { background: #dbeafe; }
+        .overview-icon.amber { background: #fef3c7; }
+        .overview-icon.green { background: #dcfce7; }
+        .overview-icon.purple { background: #f3e8ff; }
+
+        .overview-card h3 {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .overview-card p {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        /* ===== ROUTE MAP ===== */
+        .route-visual {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 24px;
+            margin-bottom: 40px;
+            box-shadow: var(--card-shadow);
+            overflow-x: auto;
+        }
+
+        .route-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            min-width: fit-content;
+            padding: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .route-stop {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            min-width: 80px;
+        }
+
+        .route-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            box-shadow: 0 2px 12px rgba(14,165,233,0.3);
+        }
+
+        .route-dot.start { background: var(--accent); box-shadow: 0 2px 12px rgba(245,158,11,0.3); }
+        .route-dot.highlight { background: #ef4444; box-shadow: 0 2px 12px rgba(239,68,68,0.3); }
+
+        .route-city {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .route-city-cn {
+            font-size: 0.7rem;
+            color: var(--text-light);
+        }
+
+        .route-arrow {
+            color: var(--sea-medium);
+            font-size: 1.2rem;
+            margin: 0 4px;
+            flex-shrink: 0;
+        }
+
+        /* ===== SCHEDULE ===== */
+        #schedule {
+            background: white;
+        }
+
+        .schedule-timeline {
+            position: relative;
+        }
+
+        .schedule-timeline::before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary-light), var(--sea-medium), var(--accent));
+            border-radius: 3px;
+        }
+
+        .day-card {
+            position: relative;
+            margin-left: 60px;
+            margin-bottom: 32px;
+            background: var(--bg);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        .day-card.visible {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .day-card:hover {
+            border-color: var(--sea-medium);
+            box-shadow: var(--card-shadow);
+        }
+
+        .day-marker {
+            position: absolute;
+            left: -48px;
+            top: 28px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 12px rgba(14,165,233,0.3);
+        }
+
+        .day-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .day-date {
+            font-size: 0.85rem;
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        .day-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-top: 2px;
+        }
+
+        .day-weather {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: white;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            white-space: nowrap;
+        }
+
+        .day-route {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .day-route strong {
+            color: var(--primary-dark);
+        }
+
+        .day-spots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .spot-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: white;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--primary);
+            border: 1px solid #e0f2fe;
+        }
+
+        .day-hotel {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        .day-hotel .hotel-icon {
+            flex-shrink: 0;
+        }
+
+        /* ===== ATTRACTIONS ===== */
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .attraction-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .attraction-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .attraction-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--card-hover);
+        }
+
+        .attraction-img {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .attraction-img.mountain { background: linear-gradient(135deg, #065f46, #059669, #34d399); }
+        .attraction-img.culture { background: linear-gradient(135deg, #7c2d12, #dc2626, #fb923c); }
+        .attraction-img.history { background: linear-gradient(135deg, #4c1d95, #7c3aed, #a78bfa); }
+        .attraction-img.garden { background: linear-gradient(135deg, #166534, #22c55e, #86efac); }
+        .attraction-img.island { background: linear-gradient(135deg, #0c4a6e, #0ea5e9, #7dd3fc); }
+        .attraction-img.village { background: linear-gradient(135deg, #78350f, #d97706, #fcd34d); }
+        .attraction-img.temple { background: linear-gradient(135deg, #831843, #e11d48, #fda4af); }
+        .attraction-img.sea { background: linear-gradient(135deg, #164e63, #06b6d4, #67e8f9); }
+
+        .attraction-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 70%, rgba(255,255,255,0.15) 0%, transparent 60%);
+        }
+
+        .attraction-body {
+            padding: 24px;
+        }
+
+        .attraction-grade {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: var(--sand);
+            color: #92400e;
+            margin-bottom: 10px;
+        }
+
+        .attraction-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .attraction-name-cn {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .attraction-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .attraction-highlights {
+            list-style: none;
+            padding: 0;
+        }
+
+        .attraction-highlights li {
+            font-size: 0.85rem;
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+            color: var(--text);
+        }
+
+        .attraction-highlights li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary-light);
+        }
+
+        .attraction-meta {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #f1f5f9;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .attraction-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ===== HOTELS ===== */
+        #hotels {
+            background: white;
+        }
+
+        .hotel-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .hotel-item {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 20px;
+            align-items: center;
+            background: var(--bg);
+            border-radius: 14px;
+            padding: 20px 24px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .hotel-item:hover {
+            border-color: var(--sea-medium);
+            box-shadow: var(--card-shadow);
+        }
+
+        .hotel-day {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--primary-light);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+            line-height: 1.2;
+            flex-shrink: 0;
+        }
+
+        .hotel-day .num {
+            font-size: 1.1rem;
+        }
+
+        .hotel-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 2px;
+        }
+
+        .hotel-info p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .hotel-city {
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 50px;
+            background: white;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        /* ===== BUDGET ===== */
+        .budget-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .budget-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .budget-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .budget-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .budget-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.95rem;
+        }
+
+        .budget-row:last-child {
+            border-bottom: none;
+        }
+
+        .budget-row .label {
+            color: var(--text-light);
+        }
+
+        .budget-row .value {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .budget-row.total {
+            border-top: 2px solid var(--primary-light);
+            border-bottom: none;
+            padding-top: 16px;
+            margin-top: 8px;
+        }
+
+        .budget-row.total .label,
+        .budget-row.total .value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .budget-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .budget-bar-fill {
+            height: 100%;
+            border-radius: 8px;
+            transition: width 1s ease;
+        }
+
+        /* ===== TIPS ===== */
+        #tips {
+            background: white;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .tip-card {
+            background: var(--bg);
+            border-radius: 14px;
+            padding: 24px;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tip-card:hover {
+            border-color: var(--sea-medium);
+        }
+
+        .tip-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tip-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tip-card li {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            padding: 4px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .tip-card li::before {
+            content: '\2022';
+            position: absolute;
+            left: 0;
+            color: var(--primary-light);
+            font-weight: bold;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary-dark);
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 40px 24px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        footer .footer-title {
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(14,165,233,0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* ===== PHOTO GALLERY MODAL ===== */
+        .gallery-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(8, 47, 73, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .gallery-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .gallery-modal {
+            width: 94vw;
+            max-width: 900px;
+            max-height: 92vh;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.92) translateY(20px);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+        }
+
+        .gallery-overlay.active .gallery-modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .gallery-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid #e2e8f0;
+            flex-shrink: 0;
+        }
+
+        .gallery-header-info h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .gallery-header-info p {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .gallery-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg);
+            color: var(--text-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .gallery-close:hover {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+
+        .gallery-main {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .gallery-viewport {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #0f172a;
+        }
+
+        .gallery-slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.45s ease, transform 0.45s ease;
+            transform: scale(1.04);
+        }
+
+        .gallery-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .gallery-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-slide-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px 24px 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+            color: white;
+        }
+
+        .gallery-slide-overlay .slide-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .gallery-slide-overlay .slide-desc {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .gallery-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.9);
+            color: var(--primary-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+            z-index: 5;
+        }
+
+        .gallery-nav-btn:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .gallery-nav-btn.prev { left: 12px; }
+        .gallery-nav-btn.next { right: 12px; }
+
+        .gallery-counter {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 5;
+        }
+
+        .gallery-thumbs {
+            display: flex;
+            gap: 8px;
+            padding: 16px 24px;
+            overflow-x: auto;
+            flex-shrink: 0;
+            background: var(--bg);
+        }
+
+        .gallery-thumbs::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .gallery-thumbs::-webkit-scrollbar-thumb {
+            background: var(--sea-medium);
+            border-radius: 4px;
+        }
+
+        .gallery-thumb {
+            width: 72px;
+            height: 48px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            flex-shrink: 0;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+            opacity: 0.6;
+        }
+
+        .gallery-thumb.active {
+            border-color: var(--primary-light);
+            opacity: 1;
+            box-shadow: 0 0 0 2px rgba(14,165,233,0.3);
+        }
+
+        .gallery-thumb:hover {
+            opacity: 1;
+        }
+
+        .gallery-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-thumb-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .gallery-slide-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: white;
+        }
+
+        .gallery-slide-placeholder .ph-emoji {
+            font-size: 4rem;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+        }
+
+        .attraction-card {
+            cursor: pointer;
+        }
+
+        .attraction-card .attraction-img::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .attraction-card .attraction-img .photo-hint {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .attraction-card:hover .photo-hint {
+            background: rgba(255,255,255,0.35);
+            transform: scale(1.1);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 16px;
+                border-bottom: 1px solid #e2e8f0;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-hamburger {
+                display: flex;
+            }
+
+            .hero-stats {
+                gap: 20px;
+            }
+
+            .schedule-timeline::before {
+                left: 16px;
+            }
+
+            .day-card {
+                margin-left: 44px;
+                padding: 20px;
+            }
+
+            .day-marker {
+                left: -38px;
+                width: 30px;
+                height: 30px;
+                font-size: 0.75rem;
+            }
+
+            .day-header {
+                flex-direction: column;
+            }
+
+            .attractions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .budget-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .hotel-item {
+                grid-template-columns: auto 1fr;
+                gap: 14px;
+            }
+
+            .hotel-city {
+                grid-column: 1 / -1;
+                text-align: center;
+            }
+
+            .route-flow {
+                justify-content: flex-start;
+                gap: 0;
+            }
+
+            section {
+                padding: 60px 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-stat-value {
+                font-size: 1.5rem;
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .route-stop {
+                min-width: 60px;
+            }
+
+            .route-dot {
+                width: 32px;
+                height: 32px;
+                font-size: 0.7rem;
+            }
+
+            .route-city {
+                font-size: 0.75rem;
+            }
+
+            .route-arrow {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="navbar">
+    <div class="nav-inner">
+        <div class="nav-logo">
+            <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" stroke="#0ea5e9" stroke-width="2"/><path d="M7 18c2-4 5-7 7-7s5 3 7 7" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="8" r="2" fill="#f59e0b"/></svg>
+            라온이네 샤먼 여행
+        </div>
+        <button class="nav-hamburger" id="navToggle" aria-label="메뉴">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#overview">개요</a></li>
+            <li><a href="#schedule">일정</a></li>
+            <li><a href="#attractions">관광지</a></li>
+            <li><a href="#hotels">숙소</a></li>
+            <li><a href="#budget">예산</a></li>
+            <li><a href="#tips">준비물</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+    <div class="hero-content">
+        <div class="hero-badge">&#9992;&#65039; 라온이네 가족 여행</div>
+        <h1>
+            샤먼 로드 트립
+            <span>8박 9일 중국 동남부 해안 드라이브</span>
+        </h1>
+        <p class="hero-subtitle">上海 &rarr; 温州 &rarr; 福州 &rarr; 厦门 &rarr; 泉州 &rarr; 宁德 &rarr; 温州 &rarr; 上海</p>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-value">8박 9일</div>
+                <div class="hero-stat-label">여행 기간</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">2026.2.13</div>
+                <div class="hero-stat-label">출발일</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">7개 도시</div>
+                <div class="hero-stat-label">경유지</div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-waves">
+        <svg class="wave1" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,60 1440,80 L1440,120 L0,120Z" fill="#f0f9ff"/></svg>
+        <svg class="wave2" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,80 C240,40 480,100 720,60 C960,20 1200,80 1440,50 L1440,120 L0,120Z" fill="#f0f9ff"/></svg>
+        <svg class="wave3" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,40 C360,100 720,20 1080,80 C1260,100 1380,40 1440,60 L1440,120 L0,120Z" fill="#f0f9ff"/></svg>
+    </div>
+</section>
+
+<!-- Overview -->
+<section id="overview">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">Overview</div>
+            <h2 class="section-title">여행 개요</h2>
+            <p class="section-desc">중국 동남부 해안을 따라 달리는 가족 로드 트립</p>
+        </div>
+
+        <div class="overview-grid">
+            <div class="overview-card">
+                <div class="overview-icon blue">&#128197;</div>
+                <h3>여행 기간</h3>
+                <p>2026.02.13 ~ 02.21</p>
+            </div>
+            <div class="overview-card">
+                <div class="overview-icon amber">&#128663;</div>
+                <h3>여행 형태</h3>
+                <p>자동차 로드 트립</p>
+            </div>
+            <div class="overview-card">
+                <div class="overview-icon green">&#127758;</div>
+                <h3>주요 목적지</h3>
+                <p>厦门 (샤먼)</p>
+            </div>
+            <div class="overview-card">
+                <div class="overview-icon purple">&#127777;&#65039;</div>
+                <h3>예상 기온</h3>
+                <p>7~27&#176;C</p>
+            </div>
+        </div>
+
+        <!-- Route Visual -->
+        <div class="route-visual" style="margin-top: 40px;">
+            <div class="route-flow">
+                <div class="route-stop">
+                    <div class="route-dot start">1</div>
+                    <div class="route-city">상하이</div>
+                    <div class="route-city-cn">上海</div>
+                </div>
+                <div class="route-arrow">&rarr;</div>
+                <div class="route-stop">
+                    <div class="route-dot">2</div>
+                    <div class="route-city">타이저우</div>
+                    <div class="route-city-cn">台州</div>
+                </div>
+                <div class="route-arrow">&rarr;</div>
+                <div class="route-stop">
+                    <div class="route-dot">3</div>
+                    <div class="route-city">푸저우</div>
+                    <div class="route-city-cn">福州</div>
+                </div>
+                <div class="route-arrow">&rarr;</div>
+                <div class="route-stop">
+                    <div class="route-dot highlight">4-6</div>
+                    <div class="route-city">샤먼</div>
+                    <div class="route-city-cn">厦门</div>
+                </div>
+                <div class="route-arrow">&rarr;</div>
+                <div class="route-stop">
+                    <div class="route-dot">7</div>
+                    <div class="route-city">취안저우</div>
+                    <div class="route-city-cn">泉州</div>
+                </div>
+                <div class="route-arrow">&rarr;</div>
+                <div class="route-stop">
+                    <div class="route-dot">8</div>
+                    <div class="route-city">닝더</div>
+                    <div class="route-city-cn">宁德</div>
+                </div>
+                <div class="route-arrow">&rarr;</div>
+                <div class="route-stop">
+                    <div class="route-dot">9</div>
+                    <div class="route-city">원저우</div>
+                    <div class="route-city-cn">温州</div>
+                </div>
+                <div class="route-arrow">&rarr;</div>
+                <div class="route-stop">
+                    <div class="route-dot start">&#127968;</div>
+                    <div class="route-city">상하이</div>
+                    <div class="route-city-cn">上海</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Schedule -->
+<section id="schedule">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">Schedule</div>
+            <h2 class="section-title">날짜별 일정</h2>
+            <p class="section-desc">9일간의 상세 여행 일정</p>
+        </div>
+
+        <div class="schedule-timeline">
+            <!-- Day 1 -->
+            <div class="day-card" data-animate>
+                <div class="day-marker">1</div>
+                <div class="day-header">
+                    <div>
+                        <div class="day-date">2월 13일 (금)</div>
+                        <div class="day-title">출발 - 上海에서 台州으로</div>
+                    </div>
+                    <div class="day-weather">&#9925; 7~17&#176;C 구름</div>
+                </div>
+                <div class="day-route">
+                    <strong>上海</strong> &rarr; <strong>台州</strong> (17:00 출발 &rarr; 22:00 도착)
+                </div>
+                <div class="day-hotel">
+                    <span class="hotel-icon">&#127976;</span>
+                    全季酒店 (台州路桥区政府店)
+                </div>
+            </div>
+
+            <!-- Day 2 -->
+            <div class="day-card" data-animate>
+                <div class="day-marker">2</div>
+                <div class="day-header">
+                    <div>
+                        <div class="day-date">2월 14일 (토)</div>
+                        <div class="day-title">안탕산 - 温州에서 福州로</div>
+                    </div>
+                    <div class="day-weather">&#9728;&#65039; 14~23&#176;C 맑음</div>
+                </div>
+                <div class="day-route">
+                    <strong>温州</strong> &rarr; <strong>雁荡山</strong> &rarr; <strong>福州</strong>
+                </div>
+                <div class="day-spots">
+                    <span class="spot-tag">&#9968; 雁荡山风景名胜区 (안탕산)</span>
+                </div>
+                <div class="day-hotel">
+                    <span class="hotel-icon">&#127976;</span>
+                    福州晋安福朋喜来登酒店
+                </div>
+            </div>
+
+            <!-- Day 3 -->
+            <div class="day-card" data-animate>
+                <div class="day-marker">3</div>
+                <div class="day-header">
+                    <div>
+                        <div class="day-date">2월 15일 (일)</div>
+                        <div class="day-title">푸저우 탐방 - 厦门으로 이동</div>
+                    </div>
+                    <div class="day-weather">&#9728;&#65039; 15~27&#176;C 맑음</div>
+                </div>
+                <div class="day-route">
+                    <strong>福州</strong> &rarr; <strong>厦门</strong> (16:00 출발 &rarr; 19:00 도착, 약 3시간)
+                </div>
+                <div class="day-spots">
+                    <span class="spot-tag">&#127983; 三坊七巷 (삼방칠항)</span>
+                    <span class="spot-tag">&#127963; 烟台山 (연대산)</span>
+                </div>
+                <div class="day-hotel">
+                    <span class="hotel-icon">&#127976;</span>
+                    全季酒店 (厦门会展中心莲前东路店)
+                </div>
+            </div>
+
+            <!-- Day 4 -->
+            <div class="day-card" data-animate>
+                <div class="day-marker">4</div>
+                <div class="day-header">
+                    <div>
+                        <div class="day-date">2월 16일 (월)</div>
+                        <div class="day-title">샤먼 식물원 & 환도로</div>
+                    </div>
+                    <div class="day-weather">&#9925; 13~18&#176;C 구름</div>
+                </div>
+                <div class="day-route">
+                    <strong>厦门</strong> 시내 관광
+                </div>
+                <div class="day-spots">
+                    <span class="spot-tag">&#127795; 厦门园林植物园</span>
+                    <span class="spot-tag">&#127961; 环岛路 (환도로)</span>
+                </div>
+                <div class="day-hotel">
+                    <span class="hotel-icon">&#127976;</span>
+                    全季酒店 (厦门会展中心莲前东路店)
+                </div>
+            </div>
+
+            <!-- Day 5 -->
+            <div class="day-card" data-animate>
+                <div class="day-marker">5</div>
+                <div class="day-header">
+                    <div>
+                        <div class="day-date">2월 17일 (화)</div>
+                        <div class="day-title">구랑위 - 유네스코 세계유산</div>
+                    </div>
+                    <div class="day-weather">&#9728;&#65039; 13~18&#176;C 맑음</div>
+                </div>
+                <div class="day-route">
+                    <strong>东渡客运码头</strong> &rarr; <strong>鼓浪屿</strong> (페리 07:10)
+                </div>
+                <div class="day-spots">
+                    <span class="spot-tag">&#127965; 鼓浪屿 (구랑위)</span>
+                    <span class="spot-tag">&#9728;&#65039; 日光岩</span>
+                    <span class="spot-tag">&#127928; 风琴博物馆</span>
+                    <span class="spot-tag">&#127802; 菽庄花园</span>
+                </div>
+                <div class="day-hotel">
+                    <span class="hotel-icon">&#127976;</span>
+                    全季酒店 (厦门会展中心莲前东路店)
+                </div>
+            </div>
+
+            <!-- Day 6 -->
+            <div class="day-card" data-animate>
+                <div class="day-marker">6</div>
+                <div class="day-header">
+                    <div>
+                        <div class="day-date">2월 18일 (수)</div>
+                        <div class="day-title">토루 마을 탐방</div>
+                    </div>
+                    <div class="day-weather">&#9728;&#65039; 12~19&#176;C 맑음</div>
+                </div>
+                <div class="day-route">
+                    <strong>厦门</strong> &rarr; <strong>云水谣</strong> (2시간) &rarr; <strong>田螺坑</strong> &rarr; 숙소 (2시간 20분)
+                </div>
+                <div class="day-spots">
+                    <span class="spot-tag">&#127969; 云水谣景区 (운수요)</span>
+                    <span class="spot-tag">&#127744; 田螺坑景区 (톈뤄컹)</span>
+                </div>
+                <div class="day-hotel">
+                    <span class="hotel-icon">&#127976;</span>
+                    全季酒店 (厦门翔安马巷店)
+                </div>
+            </div>
+
+            <!-- Day 7 -->
+            <div class="day-card" data-animate>
+                <div class="day-marker">7</div>
+                <div class="day-header">
+                    <div>
+                        <div class="day-date">2월 19일 (목)</div>
+                        <div class="day-title">취안저우 - 해상 실크로드의 도시</div>
+                    </div>
+                    <div class="day-weather">&#9728;&#65039; 12~19&#176;C 맑음</div>
+                </div>
+                <div class="day-route">
+                    <strong>泉州</strong> 관광 &rarr; <strong>宁德</strong> (15:00~19:00, 약 4시간)
+                </div>
+                <div class="day-spots">
+                    <span class="spot-tag">&#9963; 开元寺 (카이위안사)</span>
+                    <span class="spot-tag">&#127860; 西街 (시제)</span>
+                </div>
+                <div class="day-hotel">
+                    <span class="hotel-icon">&#127976;</span>
+                    开元曼居酒店
+                </div>
+            </div>
+
+            <!-- Day 8 -->
+            <div class="day-card" data-animate>
+                <div class="day-marker">8</div>
+                <div class="day-header">
+                    <div>
+                        <div class="day-date">2월 20일 (금)</div>
+                        <div class="day-title">닝더 해안 풍경 - 원저우로</div>
+                    </div>
+                    <div class="day-weather">&#9729;&#65039; 12~20&#176;C 흐림</div>
+                </div>
+                <div class="day-route">
+                    <strong>宁德</strong> &rarr; <strong>金蛇头村</strong> &rarr; <strong>霞浦县</strong> &rarr; <strong>温州</strong> (3시간)
+                </div>
+                <div class="day-spots">
+                    <span class="spot-tag">&#127748; 金蛇头村</span>
+                    <span class="spot-tag">&#127749; 霞浦县 (샤푸현)</span>
+                </div>
+                <div class="day-hotel">
+                    <span class="hotel-icon">&#127976;</span>
+                    全季酒店 (温州瓯海梧田店)
+                </div>
+            </div>
+
+            <!-- Day 9 -->
+            <div class="day-card" data-animate>
+                <div class="day-marker">9</div>
+                <div class="day-header">
+                    <div>
+                        <div class="day-date">2월 21일 (토)</div>
+                        <div class="day-title">원저우 관광 & 귀가</div>
+                    </div>
+                    <div class="day-weather">&#9925; 10~18&#176;C 구름</div>
+                </div>
+                <div class="day-route">
+                    <strong>温州</strong> 여행 (08:00~16:00) &rarr; <strong>上海</strong> (17:00~23:00, 약 5시간 30분)
+                </div>
+                <div class="day-spots">
+                    <span class="spot-tag">&#127965; 江心屿 (장신위)</span>
+                    <span class="spot-tag">&#128717; 五马街 (우마제)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Attractions -->
+<section id="attractions">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">Attractions</div>
+            <h2 class="section-title">주요 관광지</h2>
+            <p class="section-desc">이번 여행에서 방문할 명소들</p>
+        </div>
+
+        <div class="attractions-grid">
+            <!-- 雁荡山 -->
+            <div class="attraction-card" data-animate data-gallery="yandang">
+                <div class="attraction-img mountain">&#9968;<span class="photo-hint">&#128247;</span></div>
+                <div class="attraction-body">
+                    <div class="attraction-grade">유네스코 세계지질공원 &middot; 5A급</div>
+                    <div class="attraction-name">안탕산 풍경구</div>
+                    <div class="attraction-name-cn">雁荡山风景名胜区 &middot; 浙江省 温州市</div>
+                    <div class="attraction-desc">1억 2천만 년 전 화산 활동으로 형성된 "동남 제일의 산". 낮과 밤의 모습이 다른 기암괴석이 특징입니다.</div>
+                    <ul class="attraction-highlights">
+                        <li>大龙湫瀑布 - 197m 높이 폭포, 중국 최고 폭포 중 하나</li>
+                        <li>灵峰夜景 - 낮과 밤이 다른 풍경 (야간 조명 18:30~20:30)</li>
+                        <li>灵岩景区 - 260m 절벽, 스카이워크와 유리 잔도</li>
+                    </ul>
+                    <div class="attraction-meta">
+                        <span>&#128336; 4~6시간</span>
+                        <span>&#127915; ~100元/인</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 三坊七巷 -->
+            <div class="attraction-card" data-animate data-gallery="sanfang">
+                <div class="attraction-img culture">&#127983;<span class="photo-hint">&#128247;</span></div>
+                <div class="attraction-body">
+                    <div class="attraction-grade">국가 5A급 관광지구</div>
+                    <div class="attraction-name">삼방칠항</div>
+                    <div class="attraction-name-cn">三坊七巷 &middot; 福建省 福州市</div>
+                    <div class="attraction-desc">1,700년 역사의 "중국 도시 이방제도의 살아있는 화석". 명청 시대 건축물 200여 채가 보존된 거리입니다.</div>
+                    <ul class="attraction-highlights">
+                        <li>南后街 - 1,000m 메인 거리, 전통 간식 & 공예품</li>
+                        <li>水榭戏台 - 청나라 시대 정원식 극장</li>
+                        <li>체험: 한복 대여, 목판화, 전통 간식(鱼丸, 肉燕, 芋泥)</li>
+                    </ul>
+                    <div class="attraction-meta">
+                        <span>&#128336; 반나절~1일</span>
+                        <span>&#127915; 거리 무료</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 烟台山 -->
+            <div class="attraction-card" data-animate data-gallery="yantai">
+                <div class="attraction-img history">&#127963;<span class="photo-hint">&#128247;</span></div>
+                <div class="attraction-body">
+                    <div class="attraction-grade">역사문화거리</div>
+                    <div class="attraction-name">연대산</div>
+                    <div class="attraction-name-cn">烟台山 &middot; 福建省 福州市</div>
+                    <div class="attraction-desc">"만국 건축 박물관"이라 불리는 곳. 1844년 개항 후 17개국 영사관이 들어섰던 동서 건축 융합지입니다.</div>
+                    <ul class="attraction-highlights">
+                        <li>石厝教堂 - 1863년 현무암 고딕 교회</li>
+                        <li>美国领事馆旧址 - 빅토리아 양식, 현재 카페 & 전시관</li>
+                        <li>乐群楼 - 옥상 전망대에서 闽江 조망</li>
+                    </ul>
+                    <div class="attraction-meta">
+                        <span>&#128336; 2~3시간</span>
+                        <span>&#127915; 무료</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 植物園 -->
+            <div class="attraction-card" data-animate data-gallery="botanical">
+                <div class="attraction-img garden">&#127795;<span class="photo-hint">&#128247;</span></div>
+                <div class="attraction-body">
+                    <div class="attraction-grade">국가 4A급 &middot; 중국 최초 아열대 식물원</div>
+                    <div class="attraction-name">샤먼 원림 식물원</div>
+                    <div class="attraction-name-cn">厦门园林植物园 &middot; 福建省 厦门市</div>
+                    <div class="attraction-desc">여의도 1.7배 면적의 "도시의 폐". 500여 종 다육식물과 인공 열대우림을 체험할 수 있습니다.</div>
+                    <ul class="attraction-highlights">
+                        <li>雨林世界 - 인공 열대우림 온실, 폭포 & 정글</li>
+                        <li>多肉植物区 - 500여 종, Instagram 핫플레이스</li>
+                        <li>추천: 남문 &rarr; 우림세계 &rarr; 다육식물구 &rarr; 만석호 &rarr; 동문</li>
+                    </ul>
+                    <div class="attraction-meta">
+                        <span>&#128336; 3~4시간</span>
+                        <span>&#127915; 40元 (어린이 20元)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 鼓浪屿 -->
+            <div class="attraction-card" data-animate data-gallery="gulangyu">
+                <div class="attraction-img island">&#127965;<span class="photo-hint">&#128247;</span></div>
+                <div class="attraction-body">
+                    <div class="attraction-grade">유네스코 세계문화유산 (2017)</div>
+                    <div class="attraction-name">구랑위</div>
+                    <div class="attraction-name-cn">鼓浪屿 &middot; 福建省 厦门市</div>
+                    <div class="attraction-desc">"피아노의 섬", "만국 건축". 차량 통행 금지 섬으로 도보로 일주 가능한 유네스코 세계문화유산입니다.</div>
+                    <ul class="attraction-highlights">
+                        <li>日光岩 - 92.7m 최고봉, 360도 파노라마 조망</li>
+                        <li>菽庄花园 - 바다를 정원으로 만든 "借景" 기법, 피아노 박물관</li>
+                        <li>风琴博物馆 - 세계 최대 오르간 박물관</li>
+                        <li>龙头路商业街 - 馅饼, 鱼丸, 海蛎煎 먹거리</li>
+                    </ul>
+                    <div class="attraction-meta">
+                        <span>&#128336; 4~6시간</span>
+                        <span>&#9962; 페리 35~50元</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 田螺坑 / 云水谣 -->
+            <div class="attraction-card" data-animate data-gallery="tulou">
+                <div class="attraction-img village">&#127969;<span class="photo-hint">&#128247;</span></div>
+                <div class="attraction-body">
+                    <div class="attraction-grade">유네스코 세계문화유산 &middot; 5A급</div>
+                    <div class="attraction-name">운수요 & 톈뤄컹 토루 마을</div>
+                    <div class="attraction-name-cn">云水谣景区 / 田螺坑景区 &middot; 漳州市 南靖县</div>
+                    <div class="attraction-desc">600년 된 객가 마을. 흙으로 다진 1m 두께 벽의 전통 집단 주거 건축 "토루"를 만날 수 있습니다.</div>
+                    <ul class="attraction-highlights">
+                        <li>和贵楼 - 세계에서 가장 높은 토루 (5층 28.5m, 1732년)</li>
+                        <li>怀远楼 - 가장 아름다운 토루, 완벽한 원형 구조</li>
+                        <li>千年榕树 - 수령 800~1,000년 거대 용수 13그루</li>
+                    </ul>
+                    <div class="attraction-meta">
+                        <span>&#128336; 반나절~1일</span>
+                        <span>&#127915; 90元 (3개소 통합)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 开元寺 / 西街 -->
+            <div class="attraction-card" data-animate data-gallery="kaiyuan">
+                <div class="attraction-img temple">&#9963;<span class="photo-hint">&#128247;</span></div>
+                <div class="attraction-body">
+                    <div class="attraction-grade">유네스코 세계문화유산 (2021) &middot; 5A급</div>
+                    <div class="attraction-name">카이위안사 & 시제</div>
+                    <div class="attraction-name-cn">开元寺 / 西街 &middot; 福建省 泉州市</div>
+                    <div class="attraction-desc">1,339년 역사의 福建省 최대 불교 사찰과 1,000년 상업거리. "해상 실크로드"의 출발점입니다.</div>
+                    <ul class="attraction-highlights">
+                        <li>东西塔 - 중국 최고 쌍탑 (48m/44m), 800년 무붕괴</li>
+                        <li>西街 필수 먹거리: 土笋冻, 面线糊, 肉粽, 满煎糕</li>
+                        <li>5대 종교가 공존하는 "세계 종교 박물관"</li>
+                    </ul>
+                    <div class="attraction-meta">
+                        <span>&#128336; 3~4시간</span>
+                        <span>&#127915; 무료</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 霞浦 -->
+            <div class="attraction-card" data-animate data-gallery="xiapu">
+                <div class="attraction-img sea">&#127749;<span class="photo-hint">&#128247;</span></div>
+                <div class="attraction-body">
+                    <div class="attraction-grade">닝더 세계지질공원 일대</div>
+                    <div class="attraction-name">샤푸현 & 닝더 해안</div>
+                    <div class="attraction-name-cn">霞浦县 / 金蛇头村 &middot; 福建省 宁德市</div>
+                    <div class="attraction-desc">닝더 일대의 해안 절경. 太姥山, 四礵列岛 등 자연 명소와 霍童古镇 등 문화 마을이 있습니다.</div>
+                    <ul class="attraction-highlights">
+                        <li>四礵列岛 - 현실판 "젤다", 무료 개방, 도보 & 사진</li>
+                        <li>东壁村 - 복건의 "소 카마쿠라", 일몰 촬영 명소</li>
+                        <li>霍童古镇 - 천년 명청 고가, 선사(線獅) 공연</li>
+                    </ul>
+                    <div class="attraction-meta">
+                        <span>&#128336; 1일</span>
+                        <span>&#127915; 대부분 무료</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Hotels -->
+<section id="hotels">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">Hotels</div>
+            <h2 class="section-title">숙소 정보</h2>
+            <p class="section-desc">매일 밤 편안한 휴식을 위한 숙소</p>
+        </div>
+
+        <div class="hotel-list">
+            <div class="hotel-item">
+                <div class="hotel-day"><span class="num">1</span>박</div>
+                <div class="hotel-info">
+                    <h4>全季酒店 (台州路桥区政府店)</h4>
+                    <p>2/13(금) &middot; 上海 &rarr; 台州 도착 후 숙박</p>
+                </div>
+                <div class="hotel-city">台州</div>
+            </div>
+            <div class="hotel-item">
+                <div class="hotel-day"><span class="num">2</span>박</div>
+                <div class="hotel-info">
+                    <h4>福州晋安福朋喜来登酒店</h4>
+                    <p>2/14(토) &middot; 안탕산 관광 후 福州 도착</p>
+                </div>
+                <div class="hotel-city">福州</div>
+            </div>
+            <div class="hotel-item">
+                <div class="hotel-day" style="background: #ef4444;"><span class="num">3-5</span>박</div>
+                <div class="hotel-info">
+                    <h4>全季酒店 (厦门会展中心莲前东路店)</h4>
+                    <p>2/15~17 &middot; 샤먼 3박 (식물원, 구랑위 등)</p>
+                </div>
+                <div class="hotel-city">厦门</div>
+            </div>
+            <div class="hotel-item">
+                <div class="hotel-day"><span class="num">6</span>박</div>
+                <div class="hotel-info">
+                    <h4>全季酒店 (厦门翔安马巷店)</h4>
+                    <p>2/18(수) &middot; 토루 마을 관광 후</p>
+                </div>
+                <div class="hotel-city">厦门 (翔安)</div>
+            </div>
+            <div class="hotel-item">
+                <div class="hotel-day"><span class="num">7</span>박</div>
+                <div class="hotel-info">
+                    <h4>开元曼居酒店</h4>
+                    <p>2/19(목) &middot; 취안저우 관광 후 닝더 도착</p>
+                </div>
+                <div class="hotel-city">宁德</div>
+            </div>
+            <div class="hotel-item">
+                <div class="hotel-day"><span class="num">8</span>박</div>
+                <div class="hotel-info">
+                    <h4>全季酒店 (温州瓯海梧田店)</h4>
+                    <p>2/20(금) &middot; 샤푸현 관광 후 温州 도착</p>
+                </div>
+                <div class="hotel-city">温州</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Budget -->
+<section id="budget">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">Budget</div>
+            <h2 class="section-title">예산 정보</h2>
+            <p class="section-desc">주요 항목별 예상 비용 (1인 기준, 元)</p>
+        </div>
+
+        <div class="budget-wrapper">
+            <div class="budget-card">
+                <h3>&#127976; 숙소 (8박)</h3>
+                <div class="budget-row">
+                    <span class="label">全季酒店 x 5박</span>
+                    <span class="value">~250元/박</span>
+                </div>
+                <div class="budget-row">
+                    <span class="label">福朋喜来登 x 1박</span>
+                    <span class="value">~400元/박</span>
+                </div>
+                <div class="budget-row">
+                    <span class="label">开元曼居 x 1박</span>
+                    <span class="value">~300元/박</span>
+                </div>
+                <div class="budget-row total">
+                    <span class="label">숙소 소계</span>
+                    <span class="value">~2,950元</span>
+                </div>
+            </div>
+
+            <div class="budget-card">
+                <h3>&#127915; 입장료</h3>
+                <div class="budget-row">
+                    <span class="label">雁荡山 (안탕산)</span>
+                    <span class="value">~100元</span>
+                </div>
+                <div class="budget-row">
+                    <span class="label">厦门植物园</span>
+                    <span class="value">40元</span>
+                </div>
+                <div class="budget-row">
+                    <span class="label">鼓浪屿 페리</span>
+                    <span class="value">35~50元</span>
+                </div>
+                <div class="budget-row">
+                    <span class="label">云水谣/田螺坑 통합권</span>
+                    <span class="value">90元</span>
+                </div>
+                <div class="budget-row total">
+                    <span class="label">입장료 소계</span>
+                    <span class="value">~280元/인</span>
+                </div>
+            </div>
+
+            <div class="budget-card full-width">
+                <h3>&#128663; 기타 예상 비용</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                    <div>
+                        <div class="budget-row">
+                            <span class="label">유류비 (전체)</span>
+                            <span class="value">~2,000元</span>
+                        </div>
+                        <div class="budget-row">
+                            <span class="label">고속도로 통행료</span>
+                            <span class="value">~1,200元</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="budget-row">
+                            <span class="label">식비 (1인/일)</span>
+                            <span class="value">~150元</span>
+                        </div>
+                        <div class="budget-row">
+                            <span class="label">식비 소계 (9일)</span>
+                            <span class="value">~1,350元/인</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tips -->
+<section id="tips">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">Tips</div>
+            <h2 class="section-title">여행 준비 & 팁</h2>
+        </div>
+
+        <div class="tips-grid">
+            <div class="tip-card">
+                <h4>&#128084; 준비물</h4>
+                <ul>
+                    <li>여권 & 중국 비자</li>
+                    <li>따뜻한 겉옷 (아침/저녁 10도 이하)</li>
+                    <li>편한 운동화 (산행 및 도보 관광)</li>
+                    <li>우산 또는 우의</li>
+                    <li>보조배터리 & 충전 케이블</li>
+                </ul>
+            </div>
+            <div class="tip-card">
+                <h4>&#128241; 필수 앱</h4>
+                <ul>
+                    <li>WeChat (위챗) - 결제 & 소통</li>
+                    <li>Alipay (알리페이) - 결제</li>
+                    <li>高德地图 (가오더) - 내비게이션</li>
+                    <li>大众点评 - 맛집 검색</li>
+                    <li>携程 (씨트립) - 티켓 예매</li>
+                </ul>
+            </div>
+            <div class="tip-card">
+                <h4>&#9888;&#65039; 주의사항</h4>
+                <ul>
+                    <li>鼓浪屿 페리 주말 사전예약 필수</li>
+                    <li>토루 마을 도로 좁음 - 운전 주의</li>
+                    <li>현금보다 모바일 결제 위주</li>
+                    <li>관광지 성수기 - 조기 출발 추천</li>
+                    <li>국제운전면허증 확인</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p class="footer-title">라온이네 샤먼 로드 트립 2026</p>
+    <p>上海 &rarr; 温州 &rarr; 福州 &rarr; 厦门 &rarr; 泉州 &rarr; 宁德 &rarr; 温州 &rarr; 上海</p>
+    <p style="margin-top: 8px; font-size: 0.8rem; opacity: 0.5;">2026.02.13 ~ 02.21 &middot; 8박 9일</p>
+</footer>
+
+<!-- Photo Gallery Modal -->
+<div class="gallery-overlay" id="galleryOverlay">
+    <div class="gallery-modal">
+        <div class="gallery-header">
+            <div class="gallery-header-info">
+                <h3 id="galleryTitle"></h3>
+                <p id="gallerySubtitle"></p>
+            </div>
+            <button class="gallery-close" id="galleryClose" aria-label="닫기">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+        </div>
+        <div class="gallery-main">
+            <div class="gallery-viewport" id="galleryViewport"></div>
+            <button class="gallery-nav-btn prev" id="galleryPrev" aria-label="이전">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9L11 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="gallery-nav-btn next" id="galleryNext" aria-label="다음">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 4L12 9L7 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="gallery-counter" id="galleryCounter"></div>
+        </div>
+        <div class="gallery-thumbs" id="galleryThumbs"></div>
+    </div>
+</div>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" aria-label="맨 위로">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 16V4M10 4L4 10M10 4L16 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script>
+    // Navigation scroll effect
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+        backToTop.classList.toggle('show', window.scrollY > 600);
+    });
+
+    // Back to top
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+        });
+    });
+
+    // Scroll animations
+    const animateElements = document.querySelectorAll('[data-animate]');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.classList.add('visible');
+                }, index * 80);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
+    });
+
+    animateElements.forEach(el => observer.observe(el));
+
+    // ===== Photo Gallery =====
+    const galleryData = {
+        yandang: {
+            title: '안탕산 풍경구',
+            subtitle: '雁荡山风景名胜区 · 浙江省 温州市',
+            photos: [
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/%E4%BB%B0%E6%9C%9B%E5%A4%A7%E9%BE%99%E6%B9%AB_-_Look_up_at_Dalongqiu_Waterfall_-_2010.04_-_panoramio.jpg/1280px-%E4%BB%B0%E6%9C%9B%E5%A4%A7%E9%BE%99%E6%B9%AB_-_Look_up_at_Dalongqiu_Waterfall_-_2010.04_-_panoramio.jpg', title: '大龙湫瀑布', desc: '197m 높이의 장엄한 폭포, 바람에 날려 안개처럼 흩어지는 물줄기' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Lingfeng.JPG/1280px-Lingfeng.JPG', title: '灵峰', desc: '낮에는 부부봉, 밤에는 사자봉으로 변하는 신비로운 바위' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Lingyan.jpg/1280px-Lingyan.jpg', title: '灵岩景区', desc: '260m 절벽의 천년 고찰 灵岩寺와 스카이워크' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Yandang_Mountain.jpg', title: '안탕산 전경', desc: '1억 2천만 년 전 화산 활동이 만든 동남 제일의 산' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/China2011_Zhejiang_YandangShan.jpg/1280px-China2011_Zhejiang_YandangShan.jpg', title: '안탕산 파노라마', desc: '산봉우리 사이로 펼쳐지는 웅장한 풍경' }
+            ]
+        },
+        sanfang: {
+            title: '삼방칠항',
+            subtitle: '三坊七巷 · 福建省 福州市',
+            photos: [
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Fuzhou_Three_Lanes_and_Seven_Alleys_Mainstreet.jpg/1280px-Fuzhou_Three_Lanes_and_Seven_Alleys_Mainstreet.jpg', title: '南后街 메인 거리', desc: '1,000m 메인 거리, 전통 간식과 공예품이 가득한 거리' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Fuzhou_Three_Lanes_and_Seven_Alleys_Nightview.jpg/1280px-Fuzhou_Three_Lanes_and_Seven_Alleys_Nightview.jpg', title: '삼방칠항 야경', desc: '붉은 등불이 매달린 화려한 밤거리 풍경' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Fuzhou_sanfangqixiang_Aerial_2017.jpg/1280px-Fuzhou_sanfangqixiang_Aerial_2017.jpg', title: '삼방칠항 항공 뷰', desc: '하늘에서 본 1,700년 역사의 고건축 거리 전경' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Fuzhou_Sanfangqixiang_2019.03.13_11-15-28.jpg/1280px-Fuzhou_Sanfangqixiang_2019.03.13_11-15-28.jpg', title: '명청 시대 건축물', desc: '200여 채가 보존된 명청 시대 전통 건축' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Fuzhou_Sanfangqixiang_2019.03.13_11-20-47.jpg/1280px-Fuzhou_Sanfangqixiang_2019.03.13_11-20-47.jpg', title: '전통 골목길', desc: '고풍스러운 골목길 사이로 만나는 푸저우의 역사' }
+            ]
+        },
+        yantai: {
+            title: '연대산',
+            subtitle: '烟台山 · 福建省 福州市',
+            photos: [
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/%E7%A6%8F%E5%B7%9E%E5%B8%82%E7%83%9F%E5%8F%B0%E5%B1%B1%E5%85%AC%E5%9B%AD%E6%9C%88%E5%AE%AB%E9%97%A8.jpg/1280px-%E7%A6%8F%E5%B7%9E%E5%B8%82%E7%83%9F%E5%8F%B0%E5%B1%B1%E5%85%AC%E5%9B%AD%E6%9C%88%E5%AE%AB%E9%97%A8.jpg', title: '烟台山公园 월궁문', desc: '연대산 공원의 상징적인 월궁문 입구' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/American_Consulate_in_Fuzhou%2C_abandoned.jpg/1280px-American_Consulate_in_Fuzhou%2C_abandoned.jpg', title: '美国领事馆旧址', desc: '빅토리아 양식과 중국 남방 건축이 융합된 미국 영사관' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/French_Consulate_in_Fuzhou%2C_abandoned.jpg/1280px-French_Consulate_in_Fuzhou%2C_abandoned.jpg', title: '法国领事馆旧址', desc: '17개국 영사관 중 하나인 프랑스 영사관 건물' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Cangshan%2C_Fuzhou%2C_Fujian%2C_China_-_panoramio_%2817%29.jpg/1280px-Cangshan%2C_Fuzhou%2C_Fujian%2C_China_-_panoramio_%2817%29.jpg', title: '창산 역사 거리', desc: '이국적인 건축물이 늘어선 연대산 일대의 거리 풍경' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Cangshan%2C_Fuzhou%2C_Fujian%2C_China_-_panoramio_%2837%29.jpg/1280px-Cangshan%2C_Fuzhou%2C_Fujian%2C_China_-_panoramio_%2837%29.jpg', title: '闽江 강변 풍경', desc: '연대산에서 내려다보는 민강의 아름다운 풍경' }
+            ]
+        },
+        botanical: {
+            title: '샤먼 원림 식물원',
+            subtitle: '厦门园林植物园 · 福建省 厦门市',
+            photos: [
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Photo_taken_in_the_%22Rainforest%22_area_of_Xiamen_Botanical_Garden%2C_depicting_artificially_sprayed_mist_across_water.jpg/1280px-Photo_taken_in_the_%22Rainforest%22_area_of_Xiamen_Botanical_Garden%2C_depicting_artificially_sprayed_mist_across_water.jpg', title: '雨林世界', desc: '인공 열대우림 온실 속 안개와 물이 어우러진 신비로운 공간' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Cactii_at_Botanical_Garden%2C_Xiamen.jpg/1280px-Cactii_at_Botanical_Garden%2C_Xiamen.jpg', title: '多肉植物区', desc: '500여 종 선인장과 다육식물의 Instagram 핫플레이스' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/2018%E5%B9%B4%E7%9A%84%E4%B8%87%E7%9F%B3%E6%B9%96.jpg/1280px-2018%E5%B9%B4%E7%9A%84%E4%B8%87%E7%9F%B3%E6%B9%96.jpg', title: '万石湖', desc: '산책로와 연꽃 연못이 어우러진 평화로운 호수' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Xiamen_Botanical_Garden1.jpg/1280px-Xiamen_Botanical_Garden1.jpg', title: '식물원 풍경', desc: '여의도 1.7배 면적의 아름다운 아열대 식물원' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/The_view_from_the_%22Banshan_viewing_platform%22_inside_Xiamen_Botanical_Garden%2C_looking_out_over_Wanshilian_Temple.jpg/1280px-The_view_from_the_%22Banshan_viewing_platform%22_inside_Xiamen_Botanical_Garden%2C_looking_out_over_Wanshilian_Temple.jpg', title: '반산 전망대', desc: '전망대에서 바라본 万石莲寺와 샤먼 시내 풍경' }
+            ]
+        },
+        gulangyu: {
+            title: '구랑위',
+            subtitle: '鼓浪屿 · 福建省 厦门市',
+            photos: [
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/20231022_Riguang_Yan.jpg/1280px-20231022_Riguang_Yan.jpg', title: '日光岩', desc: '92.7m 최고봉에서의 360도 파노라마 조망' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/20231022_Shuzhuang_Huayuan.jpg/1280px-20231022_Shuzhuang_Huayuan.jpg', title: '菽庄花园', desc: '바다를 정원으로 만든 "借景" 기법의 아름다운 해안 정원' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Sunlight_Rock_%2820170120131114%29.jpg/1280px-Sunlight_Rock_%2820170120131114%29.jpg', title: '日光岩 전망', desc: '샤먼 본섬과 金门岛까지 보이는 파노라마 조망' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Shuzhuang_Garden%2C_2019-09-26_02.jpg/1280px-Shuzhuang_Garden%2C_2019-09-26_02.jpg', title: '菽庄花园 정원', desc: '100대 피아노가 전시된 钢琴博物馆이 있는 해안 정원' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Gulangyu_sunlight_rock_2011_12.jpg/1280px-Gulangyu_sunlight_rock_2011_12.jpg', title: '구랑위 섬 전경', desc: '"피아노의 섬" 유네스코 세계문화유산 구랑위의 전경' }
+            ]
+        },
+        tulou: {
+            title: '운수요 & 톈뤄컹 토루 마을',
+            subtitle: '云水谣景区 / 田螺坑景区 · 漳州市 南靖县',
+            photos: [
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Earth_buildings-Tianluokeng.jpg/1280px-Earth_buildings-Tianluokeng.jpg', title: '田螺坑 토루군', desc: '"四菜一汤" - 하늘에서 본 원형+방형 토루 집단 전경' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Fujian_Tulou.jpg/1280px-Fujian_Tulou.jpg', title: '푸젠 토루', desc: '흙으로 다진 1m 두께 벽의 전통 집단 주거 건축' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Circular_rooftop_%2817452330442%29.jpg/1280px-Circular_rooftop_%2817452330442%29.jpg', title: '토루 내부 (위에서)', desc: '완벽한 원형 구조의 토루를 위에서 내려다본 모습' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/5/5c/Hakka_china.jpg', title: '객가 토루 마을', desc: '600년 된 객가인 전통 마을의 토루 풍경' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/d/d7/Earth_building-sicaiyitang.jpg', title: '四菜一汤 전경', desc: '田螺坑의 상징 - 네 개의 원형과 하나의 방형 토루' }
+            ]
+        },
+        kaiyuan: {
+            title: '카이위안사 & 시제',
+            subtitle: '开元寺 / 西街 · 福建省 泉州市',
+            photos: [
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/20230129_Kaiyuan_Temple.jpg/1280px-20230129_Kaiyuan_Temple.jpg', title: '开元寺 전경', desc: '686년 창건, 福建省 최대 불교 사찰의 장엄한 모습' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/20231021_Daxiong_Baodian.jpg/1280px-20231021_Daxiong_Baodian.jpg', title: '大雄宝殿', desc: '100개 석주와 飞天乐伎 조각 24구, 해상 실크로드의 증거' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Interior_of_Quanzhou_Kaiyuan_Temple_20170727.jpg/1280px-Interior_of_Quanzhou_Kaiyuan_Temple_20170727.jpg', title: '开元寺 내부', desc: '인도+중국 양식이 융합된 석주와 불상의 내부 모습' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Kaiyuan_Temple_-_main_courtyard_-_DSCF8567.JPG/1280px-Kaiyuan_Temple_-_main_courtyard_-_DSCF8567.JPG', title: '东西塔 쌍탑', desc: '중국 최고 쌍탑 (48m/44m), 800년간 무너지지 않은 기적' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Kaiyuan_Temple_-_DSCF8604.JPG/1280px-Kaiyuan_Temple_-_DSCF8604.JPG', title: '仁寿塔 석탑', desc: '1228~1250년 건축된 정교한 석조 탑의 세부 조각' }
+            ]
+        },
+        xiapu: {
+            title: '샤푸현 & 닝더 해안',
+            subtitle: '霞浦县 / 金蛇头村 · 福建省 宁德市',
+            photos: [
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Spring_Scene_at_Xiapu_%2828037409840%29.jpg/1280px-Spring_Scene_at_Xiapu_%2828037409840%29.jpg', title: '霞浦 봄 풍경', desc: '샤푸현의 아름다운 해안 갯벌과 어촌 풍경' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/The_Sunrise_on_a_beach_of_Xiyang_Island%2C_East_China_Sea.jpg/1280px-The_Sunrise_on_a_beach_of_Xiyang_Island%2C_East_China_Sea.jpg', title: '해변 일출', desc: '동중국해 해변에서 맞이하는 황금빛 일출' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/The_Sunrise_on_Xiyang_Island%2C_East_China_Sea.jpg/1280px-The_Sunrise_on_Xiyang_Island%2C_East_China_Sea.jpg', title: '시양도 일출', desc: '섬 위로 떠오르는 장엄한 일출 풍경' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Island_township%2C_Ningde.jpg/1280px-Island_township%2C_Ningde.jpg', title: '닝더 섬마을', desc: '바다 위에 떠 있는 듯한 닝더의 섬 마을 풍경' },
+                { img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Banyueli.jpg/1280px-Banyueli.jpg', title: '半月里 세족촌', desc: '국가급 비물질문화유산 세족(畲族) 전통 마을' }
+            ]
+        }
+    };
+
+    let currentGallery = null;
+    let currentSlide = 0;
+
+    const overlay = document.getElementById('galleryOverlay');
+    const viewport = document.getElementById('galleryViewport');
+    const thumbsContainer = document.getElementById('galleryThumbs');
+    const counterEl = document.getElementById('galleryCounter');
+    const titleEl = document.getElementById('galleryTitle');
+    const subtitleEl = document.getElementById('gallerySubtitle');
+
+    function openGallery(key) {
+        const data = galleryData[key];
+        if (!data) return;
+
+        currentGallery = data;
+        currentSlide = 0;
+
+        titleEl.textContent = data.title;
+        subtitleEl.textContent = data.subtitle;
+
+        viewport.innerHTML = '';
+        thumbsContainer.innerHTML = '';
+
+        data.photos.forEach((photo, i) => {
+            const slide = document.createElement('div');
+            slide.className = 'gallery-slide' + (i === 0 ? ' active' : '');
+            slide.innerHTML = `
+                <img src="${photo.img}" alt="${photo.title}" loading="${i === 0 ? 'eager' : 'lazy'}" />
+                <div class="gallery-slide-overlay">
+                    <div class="slide-title">${photo.title}</div>
+                    <div class="slide-desc">${photo.desc}</div>
+                </div>
+            `;
+            viewport.appendChild(slide);
+
+            const thumb = document.createElement('div');
+            thumb.className = 'gallery-thumb' + (i === 0 ? ' active' : '');
+            thumb.innerHTML = `<img src="${photo.img}" alt="${photo.title}" loading="lazy" />`;
+            thumb.addEventListener('click', () => goToSlide(i));
+            thumbsContainer.appendChild(thumb);
+        });
+
+        updateCounter();
+        document.body.style.overflow = 'hidden';
+        overlay.classList.add('active');
+    }
+
+    function closeGallery() {
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    function goToSlide(index) {
+        const slides = viewport.querySelectorAll('.gallery-slide');
+        const thumbs = thumbsContainer.querySelectorAll('.gallery-thumb');
+
+        slides[currentSlide].classList.remove('active');
+        thumbs[currentSlide].classList.remove('active');
+
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides[currentSlide].classList.add('active');
+        thumbs[currentSlide].classList.add('active');
+        thumbs[currentSlide].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        updateCounter();
+    }
+
+    function updateCounter() {
+        if (currentGallery) {
+            counterEl.textContent = `${currentSlide + 1} / ${currentGallery.photos.length}`;
+        }
+    }
+
+    document.querySelectorAll('.attraction-card[data-gallery]').forEach(card => {
+        card.addEventListener('click', () => {
+            openGallery(card.dataset.gallery);
+        });
+    });
+
+    document.getElementById('galleryClose').addEventListener('click', closeGallery);
+    document.getElementById('galleryPrev').addEventListener('click', () => goToSlide(currentSlide - 1));
+    document.getElementById('galleryNext').addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeGallery();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (!overlay.classList.contains('active')) return;
+        if (e.key === 'Escape') closeGallery();
+        if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+        if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+    });
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinksAll = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const top = section.offsetTop - 100;
+            if (window.scrollY >= top) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinksAll.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
